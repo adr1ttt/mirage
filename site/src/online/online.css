@@ -1,0 +1,79 @@
+.online {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.online > div:not(.online-actions) {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  width: 100%;
+}
+
+.online p {
+  max-width: 62ch;
+}
+
+.online-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 40rem;
+}
+
+.online-row label {
+  flex-basis: 100%;
+}
+
+.online-row input {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.online-row input[type='text'] {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  /* Anything smaller makes iOS zoom in on focus. */
+  font: inherit;
+  font-size: 1rem;
+}
+
+.online-hint {
+  color: var(--dim);
+}
+
+.online-notice,
+.online-error {
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--you);
+}
+
+.online .rink {
+  cursor: default;
+}
+
+.online-lag {
+  width: 100%;
+  max-width: 26rem;
+}
+
+/* Kept short enough that the whole rink fits on the screen. */
+.online-table {
+  width: min(100%, 60rem, 120vh);
+}
+
+.online-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+@media (pointer: coarse) {
+  .online-keys {
+    display: none;
+  }
+}

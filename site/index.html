@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mirage rollback netcode</title>
+    <meta
+      name="claude:search"
+      content="Mirage is a playable demo of rollback netcode. Two air hockey style rinks run the same match over the same bad connection, one with plain lockstep and one with rollback. Take over the red disc, change ping, jitter and packet loss, and step through how a rollback works. Dark floodlit rink look, like GGPO in a browser."
+    />
+    <meta
+      name="description"
+      content="Play the same match over the same bad connection, with and without rollback netcode. Written in Rust, running in your browser."
+    />
+    <meta name="theme-color" content="#0c0d12" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0d12'/%3E%3Ccircle cx='19' cy='16' r='8' fill='none' stroke='%237cc8ff' stroke-width='2' stroke-dasharray='4 3'/%3E%3Ccircle cx='13' cy='16' r='8' fill='%23ff5a4e'/%3E%3C/svg%3E"
+    />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Mirage</h1>
+      <p>Rollback netcode in Rust. It keeps an online game responsive on a bad connection.</p>
+      <nav>
+        <a href="#friend">Play a friend</a>
+        <a href="https://github.com/adr1ttt/mirage">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="duel" aria-label="The same match with and without Mirage">
+        <div class="hint">
+          <p id="hint-text">Loading the match…</p>
+          <div class="hint-actions">
+            <button type="button" class="btn" id="take" disabled>Play red</button>
+            <button type="button" class="btn ghost" id="pause" disabled>Pause</button>
+          </div>
+        </div>
+
+        <div class="lanes">
+          <article class="lane" data-side="0">
+            <header>
+              <h2>Without Mirage</h2>
+              <p>Waits for the other player’s input, so your moves come late.</p>
+            </header>
+            <div class="stage">
+              <canvas class="rink" role="img" aria-label="Live match without Mirage"></canvas>
+              <p class="frozen" hidden>Waiting for the other player</p>
+            </div>
+            <canvas class="strip" role="img" aria-label="Timeline of the last two seconds without Mirage"></canvas>
+            <dl class="figures">
+              <div class="big"><dt>Input lag</dt><dd><b data-figure="lag">–</b> ms</dd></div>
+              <div class="big"><dt>Frame rate</dt><dd><b data-figure="fps">–</b> fps</dd></div>
+              <div><dt>Stalled frames</dt><dd data-figure="stalls">–</dd></div>
+              <div><dt>Rollbacks</dt><dd data-figure="rollbacks">–</dd></div>
+              <div><dt>Wrong guesses</dt><dd data-figure="wrong">–</dd></div>
+            </dl>
+          </article>
+
+          <article class="lane" data-side="1">
+            <header>
+              <h2>With Mirage</h2>
+              <p>Guesses it, so you move at once, then fixes wrong guesses.</p>
+            </header>
+            <div class="stage">
+              <canvas class="rink" role="img" aria-label="Live match with Mirage"></canvas>
+              <p class="frozen" hidden>Waiting for the other player</p>
+            </div>
+            <canvas class="strip" role="img" aria-label="Timeline of the last two seconds with Mirage"></canvas>
+            <dl class="figures">
+              <div class="big"><dt>Input lag</dt><dd><b data-figure="lag">–</b> ms</dd></div>
+              <div class="big"><dt>Frame rate</dt><dd><b data-figure="fps">–</b> fps</dd></div>
+              <div><dt>Stalled frames</dt><dd data-figure="stalls">–</dd></div>
+              <div><dt>Rollbacks</dt><dd data-figure="rollbacks">–</dd></div>
+              <div><dt>Wrong guesses</dt><dd data-figure="wrong">–</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <p class="legend">
+          Strips show the last 2 seconds, counts the last 5.
+          <span><i class="key stall"></i>stalled</span>
+          <span><i class="key clean"></i>on time</span>
+          <span><i class="key back"></i>rolled back, taller means further</span>
+        </p>
+
+        <form class="panel network" id="network" aria-labelledby="network-title">
+          <div class="network-head">
+            <h2 id="network-title">Network between the players</h2>
+            <div class="presets" role="group" aria-label="Network presets"></div>
+          </div>
+          <div class="sliders"></div>
+          <label class="check">
+            <input type="checkbox" id="ghosts" />
+            <span>Show where they really are <small>Outlines blue as it is on the other player’s machine right now.</small></span>
+          </label>
+        </form>
+      </section>
+
+      <section id="how" aria-labelledby="how-title">
+        <h2 id="how-title">How one rollback works</h2>
+        <p class="lead">
+          Inputs take time to arrive, three frames in this example. Step through what Mirage does when
+          the other player turns and the news comes late.
+        </p>
+        <div id="explain"></div>
+      </section>
+
+      <section id="friend" aria-labelledby="friend-title">
+        <h2 id="friend-title">Play a friend</h2>
+        <div id="online"></div>
+      </section>
+
+      <section id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Measured results</h2>
+        <div class="charts"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Mirage is open source under the MIT licence. <a href="https://github.com/adr1ttt/mirage">Read the code on GitHub</a></p>
+    </footer>
+  </body>
+</html>
