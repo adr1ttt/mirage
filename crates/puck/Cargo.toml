@@ -1,0 +1,10 @@
+[package]
+name = "puck"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "A deterministic two-player puck game and a bot to play it"
+
+[dependencies]
+mirage.workspace = true
