@@ -1,0 +1,10 @@
+[package]
+name = "mirage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Rollback netcode for two-player games"
+
+[dependencies]
+
