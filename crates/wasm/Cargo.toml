@@ -1,0 +1,20 @@
+[package]
+name = "mirage-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Browser bindings for the Mirage demo"
+
+[dependencies]
+mirage.workspace = true
+puck.workspace = true
+lab.workspace = true
+wasm-bindgen = "0.2"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[package.metadata.wasm-pack.profile.release]
+# LTO already gets the size down, and wasm-pack would download the optimiser.
+wasm-opt = false
